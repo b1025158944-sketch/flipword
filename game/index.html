@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLIPWORD — flip the tiles, spell the word</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="app" aria-label="FLIPWORD word game">
+  <header class="topbar">
+    <div class="brand">FLIP<span>WORD</span></div>
+    <div class="hud" id="hud" hidden>
+      <span class="hud-item">Round <b id="hud-round">1/6</b></span>
+      <span class="hud-item">Score <b id="hud-score">0</b></span>
+      <span class="hud-item">Lives <b id="hud-lives" class="hearts">♥♥♥</b></span>
+      <span class="hud-item">Time <b id="hud-time">60</b>s</span>
+    </div>
+  </header>
+
+  <!-- Title / how-to-play screen -->
+  <section id="screen-title" class="screen">
+    <h1>FLIP<span>WORD</span></h1>
+    <p class="tagline">Every letter tile has <b>two faces</b>. Flip a tile and its
+      neighbours flip too. Spell the target word before your flips run out.</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>The target word</b> is shown at the top. Your tiles must spell it, left to right.</li>
+        <li><b>Click a tile</b> (or press <kbd>1</kbd>–<kbd>6</kbd>) to flip it — and the tiles
+          beside it flip as well. Each tile flips between its two letters, e.g. <b>B ⇅ D</b>.</li>
+        <li><b>Green</b> means the tile already matches the target. <b>Amber</b> means it still needs flipping.</li>
+        <li>Clear the word inside your <b>flip budget</b> and the 60-second timer to score.
+          Unused flips and spare seconds are bonus points.</li>
+        <li>Stuck? Press <kbd>H</kbd> for a hint (−20 pts). Run out of flips or time and you lose a life.
+          Lose all 3 lives and the game ends. Six words stand between you and the win.</li>
+      </ol>
+      <p class="twist"><b>The twist:</b> you never flip just one letter. Every move ripples
+        sideways, so the word is a little puzzle, not a spelling test — plan the flips, don't just tap.</p>
+      <p class="controls"><b>Controls:</b> mouse click a tile · keys <kbd>1</kbd>–<kbd>6</kbd> flip a tile ·
+        <kbd>H</kbd> hint · <kbd>Enter</kbd> start / continue · <kbd>R</kbd> restart</p>
+    </div>
+    <button id="btn-start" class="big-btn">▶ Start playing</button>
+    <p class="best" id="title-best" hidden>Best score so far: <b id="title-best-score">0</b></p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen" hidden>
+    <div class="target-row">
+      <span class="label">Spell this word:</span>
+      <span id="target-word" class="target-word" aria-label="target word"></span>
+    </div>
+    <div id="tile-row" class="tile-row" role="group" aria-label="letter tiles"></div>
+    <div class="budget-row">
+      <span>Flips used <b id="flips-used">0</b> / <b id="flips-limit">0</b></span>
+      <span class="par">Par: <b id="flips-par">–</b> flips</span>
+      <button id="btn-hint" class="small-btn">💡 Hint (−20)</button>
+    </div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite">Flip a tile to begin.</p>
+    <ul id="log" class="log" aria-label="recent moves"></ul>
+    <div id="round-banner" class="banner" hidden>
+      <p id="banner-text"></p>
+      <button id="btn-continue" class="big-btn">Next word →</button>
+    </div>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-over" class="screen" hidden>
+    <h1 id="over-title">Game over</h1>
+    <p id="over-line" class="tagline"></p>
+    <div class="score-card">
+      <div class="score-big"><span>Final score</span><b id="over-score">0</b></div>
+      <dl>
+        <div><dt>Words cleared</dt><dd id="over-words">0 / 6</dd></div>
+        <div><dt>Best round bonus</dt><dd id="over-best-round">+0</dd></div>
+        <div><dt>Hints used</dt><dd id="over-hints">0</dd></div>
+        <div><dt>Flips used</dt><dd id="over-flips">0</dd></div>
+      </dl>
+    </div>
+    <button id="btn-again" class="big-btn">↻ Play again</button>
+    <p class="controls">Press <kbd>R</kbd> to restart</p>
+  </section>
+
+  <footer>FLIPWORD · an original word game · no install, no network — just this page</footer>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
